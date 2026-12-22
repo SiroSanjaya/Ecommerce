@@ -1,68 +1,104 @@
-# CodeIgniter 4 Application Starter
+# E-commerce Marketplace — CodeIgniter 4
 
-## What is CodeIgniter?
+A PHP web application for browsing marketplace products and managing product catalog records through an administrator area.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+## Technology
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+- **PHP 8.1+**
+- **CodeIgniter 4**
+- **MySQL-compatible database driver** (configure in the CodeIgniter database settings)
+- **Composer** for PHP dependencies
+- **Firebase PHP-JWT** and **Google API Client** packages are included for authentication integrations
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## Implemented application areas
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+Based on the current routes, controllers, and models:
 
-## Installation & updates
+- Marketplace landing and product browsing pages.
+- Category-based product listings.
+- Product detail pages with related image and category data.
+- Login and authentication callback routes.
+- Administrator dashboard.
+- Product administration routes for listing, creating, editing, updating, and deleting products.
+- Product image upload handling in the admin workflow.
+- Checkout page route (payment-provider integration is not documented in the current source).
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+## Application routes
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+| Route | Purpose |
+| --- | --- |
+| `/` | Marketplace home |
+| `/MarketPlaces` | Marketplace listing |
+| `/CategoryProduct/{id}` | Products by category |
+| `/ProductDetail/{id}` | Product detail |
+| `/Checkout` | Checkout page |
+| `/Login` | Login page |
+| `/auth/login` | Authentication login |
+| `/auth/callback` | Authentication callback |
+| `/admin/dashboard` | Admin dashboard |
+| `/admin/Product` | Admin product list |
+| `/admin/product/create` | Create product |
+| `/admin/product/edit/{id}` | Edit product |
 
-## Setup
+## Getting started
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+### Requirements
 
-## Important Change with index.php
+- PHP 8.1 or later
+- Composer
+- MySQL or another database supported by the configured CodeIgniter driver
+- PHP extensions required by CodeIgniter 4
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+### Install dependencies
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+```bash
+composer install
+```
 
-**Please** read the user guide for a better explanation of how CI4 works!
+### Configure the environment
 
-## Repository Management
+Copy the template environment file:
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+**Windows PowerShell**
+```powershell
+Copy-Item env .env
+```
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+**macOS / Linux**
+```bash
+cp env .env
+```
 
-## Server Requirements
+Update `.env` with the local application URL, environment mode, database connection, and any authentication credentials required by your local setup. Keep real credentials out of Git.
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+### Run the application
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+```bash
+php spark serve
+```
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+Open [http://localhost:8080](http://localhost:8080).
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+## Project structure
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+```text
+app/
+├── Config/       # Routes and application configuration
+├── Controllers/  # Marketplace, authentication, and admin controllers
+├── Database/    # Migrations and seeders
+├── Models/       # Product, category, detail, photo, and user models
+└── Views/        # Marketplace and admin templates
+public/           # Public entry point and static assets
+tests/            # PHPUnit tests
+```
+
+## Important notes
+
+- This repository began from the CodeIgniter 4 app starter; the README now documents the marketplace-specific code present in the repository.
+- The checkout route exists, but a payment gateway integration should not be assumed from the route alone.
+- Configure and verify authentication, authorization, upload validation, and database migrations before deploying to production.
+- Never commit populated `.env` files, database dumps, or uploaded customer data.
+
+---
+
+Maintained by [SiroSanjaya](https://github.com/SiroSanjaya).
