@@ -86,7 +86,7 @@
     "pify": "^2.3.0",
     "pirates": "^4.0.6",
     "postcss-import": "^15.1.0",
-    "postcss-js": "^4.0.1",
+    "postcss-js": "^5.1.1",
     "postcss-load-config": "^4.0.2",
     "postcss-nested": "^6.2.0",
     "postcss-selector-parser": "^6.1.2",
